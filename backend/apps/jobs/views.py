@@ -1,7 +1,7 @@
 # apps/jobs/views.py
-from rest_framework import generics, permissions, status
+from rest_framework import generics, permissions, status # pyright: ignore[reportMissingImports]
 from rest_framework.response import Response
-from rest_framework.views import APIView
+from rest_framework.views import APIView # type: ignore
 from rest_framework.exceptions import ValidationError  # ← Changed this import
 from .models import Job
 from .serializers import JobSerializer, CreateJobSerializer

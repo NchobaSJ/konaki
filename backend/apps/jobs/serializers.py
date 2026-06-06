@@ -1,5 +1,5 @@
 # apps/jobs/serializers.py
-from rest_framework import serializers
+from rest_framework import serializers # pyright: ignore[reportMissingImports]
 from .models import Job
 from apps.marketplace.models import Category
 
