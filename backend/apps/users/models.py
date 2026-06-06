@@ -125,10 +125,11 @@ class User(AbstractUser):
         return hasattr(self, 'provider_profile')
 
 
+# In apps/users/models.py, update the ProviderProfile class
+
 class ProviderProfile(models.Model):
-    # Use string reference instead of settings.AUTH_USER_MODEL
     user = models.OneToOneField(
-        'users.User',  # Changed from settings.AUTH_USER_MODEL
+        'users.User',
         on_delete=models.CASCADE, 
         related_name='provider_profile'
     )
@@ -136,12 +137,22 @@ class ProviderProfile(models.Model):
     business_name = models.CharField(max_length=200)
     years_of_experience = models.PositiveIntegerField(default=0)
     
-    # Use IntegerField temporarily until marketplace app is ready
-    category_id = models.IntegerField(null=True, blank=True, help_text="Category ID from marketplace app")
+    # CHANGE THIS FIELD - from IntegerField to ForeignKey
+    # OLD: category_id = models.IntegerField(null=True, blank=True)
+    # NEW:
+    category = models.ForeignKey(
+        'marketplace.Category',
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='providers',
+        help_text="Main service category the provider offers"
+    )
     
     business_registration_number = models.CharField(max_length=100, blank=True)
     bio = models.TextField(blank=True)
     
+    # Rest of the fields remain the same...
     is_verified = models.BooleanField(default=False)
     is_approved = models.BooleanField(default=False)
     is_available = models.BooleanField(default=True)
@@ -160,9 +171,8 @@ class ProviderProfile(models.Model):
         return f"{self.business_name} - {self.user.email}"
     
     def is_complete(self):
-        return bool(self.business_name and self.category_id and self.years_of_experience > 0)
-
-
+        # Update to check proper ForeignKey
+        return bool(self.business_name and self.category and self.years_of_experience > 0)
 class CustomerProfile(models.Model):
     # Use string reference instead of settings.AUTH_USER_MODEL
     user = models.OneToOneField(
