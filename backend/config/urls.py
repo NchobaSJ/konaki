@@ -36,10 +36,11 @@ urlpatterns = [
     path('api/v1/auth/my-roles/', MyRolesView.as_view(), name='my-roles'),
     path('api/v1/auth/my-profile/', MyProfileView.as_view(), name='my-profile'),
     
-    # 👇 ADD THIS LINE 👇
+    
     path('api/v1/marketplace/', include('apps.marketplace.urls')), # <--- NEW
-    # Add to config/urls.py
+  
     path('api/v1/jobs/', include('apps.jobs.urls')),
+    path('api/v1/bidding/', include('apps.bidding.urls')),
 ]
 
 # Serve static and media files in development

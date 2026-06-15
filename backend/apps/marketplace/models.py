@@ -22,6 +22,10 @@ class Vertical(models.Model):
         ordering = ['order', 'name']
         verbose_name = 'Vertical'
         verbose_name_plural = 'Verticals'
+        permissions = [
+            ("can_manage_verticals", "Can manage verticals (add/edit/delete/reorder)"),
+            ("can_assign_verticals", "Can assign providers to verticals"),
+        ]
     
     def __str__(self):
         return self.name
@@ -53,6 +57,12 @@ class Category(models.Model):
         verbose_name = 'Category'
         verbose_name_plural = 'Categories'
         ordering = ['vertical', 'name']
+        permissions = [
+            ("can_moderate_categories", "Can approve/reject category suggestions"),
+            ("can_merge_categories", "Can merge duplicate categories"),
+            ("can_assign_providers_to_category", "Can assign providers to categories"),
+        ]
+
     
     def __str__(self):
         return f"{self.vertical.name} - {self.name}"

@@ -1,0 +1,113 @@
+API Docs
+-------------------------------------------------------------------------------------------
+Creating A provider profile
+--------------------------------------------------------------------------------------------
+
+Complete provider onboarding form
+
+
+POST /api/v1/auth/provider-onboarding/
+
+
+
+{
+    "business_name": "John's Plumbing Services",
+    "category_id": 1,
+    "years_of_experience": 5,
+    "business_registration_number": "REG123456789",
+    "bio": "Expert plumber with 5 years experience in residential and commercial plumbing."
+}
+
+Step 2: Activate provider role
+bash
+
+POST /api/v1/auth/activate-provider/
+
+
+----------------------------------------------------------------------------------------------
+Creating A normal user profile
+----------------------------------------------------------------------------------------------
+
+POST /api/v1/auth/users/
+
+{
+    "email": "provider@example.com",
+    "username": "providertest",
+    "password": "SecurePass123",
+    "re_password": "SecurePass123",
+    "first_name": "John",
+    "last_name": "Doe",
+    "phone_number": "+260977123456",
+    "address": "123 Main Street",
+    "city": "Lusaka"
+}
+
+
+----------------------------------------------------------------------------------------------
+Loging In
+----------------------------------------------------------------------------------------------
+
+
+POST /api/v1/auth/token/login/
+
+{
+    "email": "provider@example.com",
+    "password": "SecurePass123"
+}
+
+
+
+---------------------------------------------------------------------------------------------
+See Market Verticals with categories
+---------------------------------------------------------------------------------------------
+
+GET /api/v1/marketplace/verticals/?detailed=true
+
+
+
+---------------------------------------------------------------------------------------------
+Become a customer
+---------------------------------------------------------------------------------------------
+POST /api/v1/auth/become-customer/
+
+
+
+
+--------------------------------------------------------------------------------------------
+Create a Job Post
+-------------------------------------------------------------------------------------------
+POST /api/v1/jobs/create/
+
+{
+    "category": 1,
+    "title": "Need Emergency Plumbing Repair",
+    "description": "My kitchen sink is leaking badly. Need immediate repair. The pipe under the sink is broken.",
+    "starting_budget": "500.00",
+    "location": "Kabulonga, Lusaka",
+    "city": "Lusaka",
+    "deadline": "2024-12-10T23:59:59Z",
+    "preferred_start_date": "2024-12-05T09:00:00Z"
+}
+
+To View my jobs
+GET /api/v1/jobs/my-jobs/
+
+To Check Received Bids (Wait for providers to bid)
+GET /api/v1/bidding/received/
+
+
+------------------------------------------------------------------------------------------
+Placing a bid
+----------------------------------------------------------------------------------------
+
+POST /api/v1/bidding/place/
+{
+    "job": 1,
+    "amount": "450.00",
+    "delivery_time_days": 3,
+    "proposal": "I am a professional plumber with 5 years experience. I can fix your leaking pipe and replace any damaged parts. I will bring all necessary tools and materials. Job comes with 6 months warranty.",
+    "includes_materials": true,
+    "includes_travel": true,
+    "warranty_months": 6
+}
+

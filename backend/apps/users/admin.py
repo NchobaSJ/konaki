@@ -1,31 +1,53 @@
-# apps/users/admin.py - Fixed version
+# apps/users/admin.py
 from django.contrib import admin
 from django.contrib.auth import get_user_model
 from django.contrib.auth.admin import UserAdmin
+from django.contrib.auth.forms import UserCreationForm, UserChangeForm
 from .models import ProviderProfile, CustomerProfile
 
 User = get_user_model()
 
-# Only register if not already registered
+class CustomUserCreationForm(UserCreationForm):
+    class Meta(UserCreationForm.Meta):
+        model = User
+        fields = ('email', 'username', 'password1', 'password2')
+
 if not admin.site.is_registered(User):
     @admin.register(User)
     class CustomUserAdmin(UserAdmin):
-        list_display = ('email', 'username', 'get_roles', 'date_joined')  # Changed from 'created_at'
-        list_filter = ('is_staff', 'is_active')  # Removed is_customer and is_provider
-        search_fields = ('email', 'username', 'first_name', 'last_name')
-        
-        fieldsets = UserAdmin.fieldsets + (
-            ('Marketplace Info', {
-                'fields': ('phone_number', 'address', 'city', 'country', 'profile_picture'),
+        add_form = CustomUserCreationForm
+        add_fieldsets = (
+            (None, {
+                'classes': ('wide',),
+                'fields': ('email', 'username', 'password1', 'password2'),
             }),
         )
         
+        list_display = ('email', 'username', 'get_roles', 'date_joined')
+        list_filter = ('is_staff', 'is_active', 'is_customer', 'is_provider')
+        search_fields = ('email', 'username', 'first_name', 'last_name')
+        
+        # For EDIT page - REMOVE created_at and updated_at from here
+        fieldsets = (
+            (None, {'fields': ('email', 'username', 'password')}),
+            ('Personal info', {'fields': ('first_name', 'last_name')}),
+            ('Roles', {'fields': ('is_customer', 'is_provider', 'has_completed_provider_onboarding')}),
+            ('Marketplace Info', {
+                'fields': ('phone_number', 'address', 'city', 'state', 'country', 'profile_picture'),
+            }),
+            ('Verification', {'fields': ('is_email_verified',)}),  # Added this
+            ('Permissions', {'fields': ('is_active', 'is_staff', 'is_superuser', 'groups', 'user_permissions')}),
+            ('Important dates', {'fields': ('last_login', 'date_joined')}),  # REMOVED created_at, updated_at
+        )
+        
+        # Make auto-timestamp fields read-only
+        readonly_fields = ('created_at', 'updated_at')
+        
         def get_roles(self, obj):
-            """Get user roles safely"""
             roles = []
-            if hasattr(obj, 'is_customer') and obj.is_customer:
+            if obj.is_customer:
                 roles.append('Customer')
-            if hasattr(obj, 'is_provider') and obj.is_provider:
+            if obj.is_provider:
                 roles.append('Provider')
             return ', '.join(roles) if roles else 'No role'
         get_roles.short_description = 'Roles'

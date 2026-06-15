@@ -71,6 +71,8 @@ class Job(models.Model):
         limit_choices_to={'is_provider': True}
     )
     
+
+    
     # Timestamps
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
@@ -79,6 +81,12 @@ class Job(models.Model):
         ordering = ['-created_at']
         verbose_name = 'Job'
         verbose_name_plural = 'Jobs'
+        permissions = [
+            ("can_approve_job", "Can approve job postings"),
+            ("can_reject_job", "Can reject job postings"),
+            ("can_feature_job", "Can feature jobs on homepage"),
+            ("can_view_all_jobs", "Can view all jobs regardless of status"),
+        ]
     
     def __str__(self):
         return f"{self.title} - {self.customer.email}"
